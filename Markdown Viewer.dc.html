@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+select{appearance:none;-webkit-appearance:none;outline:none;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--mv-track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--mv-accent);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--mv-track)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid var(--mv-accent);border-radius:50%;background:#fff}
+::selection{background:var(--mv-sel)}
+@keyframes mvFade{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes mvRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media print{
+  #mv-topbar,#mv-toc-rail,#mv-settings-backdrop,#mv-progress{display:none !important}
+  #mv-prose{max-width:100% !important;padding:0 !important}
+}
+</style>
+</helmet>
+<div style="{{ pageStyle }}" onDragEnter="{{ handleDragEnter }}" onDragOver="{{ handleDragOver }}" onDragLeave="{{ handleDragLeave }}" onDrop="{{ handleDrop }}">
+
+  <div id="mv-topbar" style="{{ topBarStyle }}">
+    <div style="display:flex;align-items:center;gap:11px;min-width:0">
+      <sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+        <span style="{{ fileIconStyle }}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+        </span>
+        <span style="{{ filenameStyle }}">{{ fileName }}</span>
+        <span style="{{ metaChipStyle }}">{{ docMeta }}</span>
+        <span style="{{ openBtnStyle }}" style-hover="{{ openBtnHover }}" onClick="{{ triggerFileInput }}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v13"></path></svg>
+          Open
+        </span>
+      </sc-if>
+      <sc-if value="{{ notHasFile }}" hint-placeholder-val="{{ true }}">
+        <span style="{{ wordmarkDotStyle }}"></span>
+        <span style="{{ wordmarkStyle }}">Markdown Viewer</span>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="{{ groupStyle }}">
+        <span style="{{ iconBtnStyle }}" style-hover="{{ iconBtnHover }}" onClick="{{ stepFontSmaller }}" title="Smaller text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 12h14"></path></svg>
+        </span>
+        <span style="{{ sizeReadoutStyle }}">{{ fontSize }}</span>
+        <span style="{{ iconBtnStyle }}" style-hover="{{ iconBtnHover }}" onClick="{{ stepFontBigger }}" title="Larger text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </span>
+      </div>
+
+      <span style="{{ iconBtnSoloStyle }}" style-hover="{{ iconBtnHover }}" onClick="{{ toggleTheme }}" title="Toggle theme">
+        <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </sc-if>
+        <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        </sc-if>
+      </span>
+
+      <span style="{{ settingsBtnStyle }}" style-hover="{{ iconBtnHover }}" onClick="{{ toggleSettings }}" title="Display settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h9M17 18h3"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="15" cy="18" r="2"></circle></svg>
+      </span>
+    </div>
+    <div id="mv-progress" style="{{ progressStyle }}"></div>
+  </div>
+
+  <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
+    <div id="mv-settings-backdrop" style="{{ backdropStyle }}" onClick="{{ closeSettings }}">
+      <div style="{{ panelStyle }}" onClick="{{ stopClick }}">
+
+        <div style="{{ sectionLabelStyle }}">DOCUMENT</div>
+        <div style="{{ actionRowStyle }}" style-hover="{{ actionRowHover }}" onClick="{{ triggerFileInput }}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v13"></path></svg>
+          <span style="{{ actionTextStyle }}">Open a file</span>
+          <span style="{{ kbdStyle }}">drag &amp; drop</span>
+        </div>
+        <div style="{{ actionRowStyle }}" style-hover="{{ actionRowHover }}" onClick="{{ handlePrint }}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6z"></path></svg>
+          <span style="{{ actionTextStyle }}">Print / Save as PDF</span>
+        </div>
+
+        <div style="{{ dividerStyle }}"></div>
+        <div style="{{ sectionLabelStyle }}">TYPOGRAPHY</div>
+
+        <div style="{{ fieldRowStyle }}">
+          <span style="{{ fieldLabelStyle }}">Body</span>
+          <span style="{{ selectWrapStyle }}">
+            <select value="{{ fontBody }}" onChange="{{ handleFontBodyChange }}" style="{{ selectStyle }}">
+              <option value="geist">Geist Sans</option>
+              <option value="plex">IBM Plex Sans</option>
+              <option value="newsreader">Newsreader</option>
+              <option value="system">System UI</option>
+            </select>
+            <span style="{{ chevronStyle }}">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </span>
+        </div>
+
+        <div style="{{ fieldRowStyle }}">
+          <span style="{{ fieldLabelStyle }}">Headings</span>
+          <span style="{{ selectWrapStyle }}">
+            <select value="{{ fontHeading }}" onChange="{{ handleFontHeadingChange }}" style="{{ selectStyle }}">
+              <option value="geist">Geist Sans</option>
+              <option value="grotesk">Space Grotesk</option>
+              <option value="newsreader">Newsreader</option>
+              <option value="plex">IBM Plex Sans</option>
+            </select>
+            <span style="{{ chevronStyle }}">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </span>
+        </div>
+
+        <div style="{{ fieldRowStyle }}">
+          <span style="{{ fieldLabelStyle }}">Code</span>
+          <span style="{{ selectWrapStyle }}">
+            <select value="{{ fontCode }}" onChange="{{ handleFontCodeChange }}" style="{{ selectStyle }}">
+              <option value="geistMono">Geist Mono</option>
+              <option value="jetbrains">JetBrains Mono</option>
+              <option value="systemMono">System Mono</option>
+            </select>
+            <span style="{{ chevronStyle }}">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </span>
+        </div>
+
+        <div style="{{ sliderRowStyle }}">
+          <span style="{{ fieldLabelStyle }}">Text size</span>
+          <input type="range" min="14" max="24" step="1" value="{{ fontSize }}" onChange="{{ handleFontSizeChange }}" style="{{ rangeStyle }}"/>
+          <span style="{{ valueBadgeStyle }}">{{ fontSizeLabel }}</span>
+        </div>
+
+        <div style="{{ sliderRowStyle }}">
+          <span style="{{ fieldLabelStyle }}">Width</span>
+          <input type="range" min="600" max="1000" step="20" value="{{ measure }}" onChange="{{ handleMeasureChange }}" style="{{ rangeStyle }}"/>
+          <span style="{{ valueBadgeStyle }}">{{ measureLabel }}</span>
+        </div>
+
+        <div style="{{ dividerStyle }}"></div>
+        <div style="{{ sectionLabelStyle }}">THEME</div>
+        <div style="{{ themeGridStyle }}">
+          <div style="{{ lightSwatchStyle }}" onClick="{{ setThemeLight }}">
+            <span style="{{ lightSwatchInnerStyle }}">Aa</span>
+            <span style="{{ swatchLabelLightStyle }}">Light</span>
+          </div>
+          <div style="{{ darkSwatchStyle }}" onClick="{{ setThemeDark }}">
+            <span style="{{ darkSwatchInnerStyle }}">Aa</span>
+            <span style="{{ swatchLabelDarkStyle }}">Dark</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <input ref="{{ setFileInputRef }}" type="file" accept=".md,.markdown,text/markdown" style="display:none" onChange="{{ handleFileInputChange }}"/>
+
+  <div style="{{ mainStyle }}">
+    <sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+      <div id="mv-prose" style="{{ proseWrapperStyle }}" dangerouslySetInnerHTML="{{ mdHtmlObj }}"></div>
+    </sc-if>
+
+    <sc-if value="{{ notHasFile }}" hint-placeholder-val="{{ true }}">
+      <div style="{{ emptyWrapStyle }}">
+        <div style="{{ dropZoneStyle }}" onClick="{{ triggerFileInput }}" style-hover="{{ dropZoneHover }}">
+          <span style="{{ emptyIconStyle }}">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+          </span>
+          <span style="{{ dropTitleStyle }}">Drop a markdown file</span>
+          <span style="{{ dropSubStyle }}">or click to browse — .md and .markdown</span>
+        </div>
+        <span style="{{ sampleLinkStyle }}" onClick="{{ loadSample }}">Load a sample document</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ dragOver }}" hint-placeholder-val="{{ false }}">
+      <div style="{{ dragOverlayStyle }}">
+        <span style="{{ dragBadgeStyle }}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+          Drop to open
+        </span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasToc }}" hint-placeholder-val="{{ false }}">
+      <div id="mv-toc-rail" style="{{ tocRailStyle }}" onMouseEnter="{{ tocMouseEnter }}" onMouseLeave="{{ tocMouseLeave }}">
+        <sc-for list="{{ toc }}" as="item" hint-placeholder-count="4">
+          <div style="{{ item.rowStyle }}" onClick="{{ item.onClick }}">
+            <span style="{{ item.tickStyle }}"></span>
+            <span style="{{ item.labelStyle }}">{{ item.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#3b6fd4&quot;,&quot;#2f7d5f&quot;,&quot;#8a4fbd&quot;,&quot;#c2603a&quot;],&quot;section&quot;:&quot;Appearance&quot;},&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;light&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;tsType&quot;:&quot;'light' | 'dark'&quot;,&quot;section&quot;:&quot;Appearance&quot;}}">
+const SAMPLE_MD = "# Getting Started\n\nA quick guide to installing and using the CLI in under five minutes.\n\n## Installation\n\nInstall the package globally via npm:\n\n```\nnpm install -g acme-cli\n```\n\n## Usage\n\nRun the following command to initialize a new project:\n\n- Creates a config file in the current directory\n- Installs default templates\n- Prints a summary of what changed\n\n> Tip: use --dry-run to preview changes before applying them.\n\n### Flags\n\n| Flag | Description |\n| --- | --- |\n| --dry-run | Preview changes only |\n| --verbose | Print extra logs |\n\n## Configuration\n\nSettings live in `acme.config.json`. Example:\n\n```\n{\n  \"template\": \"default\",\n  \"strict\": true\n}\n```\n\n### Advanced options\n\nYou can override any setting via environment variables prefixed with `ACME_`.\n\n## FAQ\n\n**Does it work offline?** Yes, once installed no network access is required.\n";
+
+const BODY_FONTS = {
+  geist: "'Geist',-apple-system,BlinkMacSystemFont,sans-serif",
+  plex: "'IBM Plex Sans',-apple-system,sans-serif",
+  newsreader: "'Newsreader',Georgia,serif",
+  system: "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif"
+};
+const HEADING_FONTS = {
+  geist: "'Geist',-apple-system,BlinkMacSystemFont,sans-serif",
+  grotesk: "'Space Grotesk',-apple-system,sans-serif",
+  newsreader: "'Newsreader',Georgia,serif",
+  plex: "'IBM Plex Sans',-apple-system,sans-serif"
+};
+const CODE_FONTS = {
+  geistMono: "'Geist Mono',ui-monospace,monospace",
+  jetbrains: "'JetBrains Mono',ui-monospace,monospace",
+  systemMono: "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+};
+const UI = "'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+
+class Component extends DCLogic {
+  state = {
+    theme: 'light', fileName: null, rawMarkdown: '',
+    fontBody: 'geist', fontHeading: 'geist', fontCode: 'geistMono',
+    fontSize: 17, measure: 720,
+    settingsOpen: false, dragOver: false, tocHovered: false,
+    activeId: null, progress: 0
+  };
+
+  componentDidMount() {
+    if (this.props.defaultTheme && this.props.defaultTheme !== this.state.theme) this.setState({ theme: this.props.defaultTheme });
+    this.loadParser();
+    this._onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      let activeId = this.state.activeId;
+      const hs = Array.from(document.querySelectorAll('#mv-prose h1,#mv-prose h2,#mv-prose h3'));
+      for (let i = 0; i < hs.length; i++) {
+        if (hs[i].getBoundingClientRect().top <= 120) activeId = hs[i].id;
+      }
+      if (hs.length && window.scrollY < 40) activeId = hs[0].id;
+      if (progress !== this.state.progress || activeId !== this.state.activeId) this.setState({ progress, activeId });
+    };
+    this._onKey = (e) => { if (e.key === 'Escape') this.setState({ settingsOpen: false }); };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('keydown', this._onKey);
+  }
+  loadParser() {
+    if (window.marked) { this.forceUpdate(); return; }
+    const srcs = [
+      'https://cdn.jsdelivr.net/npm/marked@12/marked.min.js',
+      'https://unpkg.com/marked@12/marked.min.js'
+    ];
+    const tryLoad = (i) => {
+      if (i >= srcs.length) { this.setState({ parserFailed: true }); return; }
+      const el = document.createElement('script');
+      el.src = srcs[i];
+      el.async = true;
+      el.onload = () => this.forceUpdate();
+      el.onerror = () => { el.remove(); tryLoad(i + 1); };
+      document.head.appendChild(el);
+      this._scriptEl = el;
+    };
+    tryLoad(0);
+  }
+
+  parse(md) {
+    if (window.marked) return (window.marked.parse || window.marked)(md);
+    return this.miniParse(md);
+  }
+
+  // Minimal fallback renderer used only if the CDN parser is unavailable.
+  miniParse(md) {
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const out = []; let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^```/.test(line)) {
+        const buf = []; i++;
+        while (i < lines.length && !/^```/.test(lines[i])) { buf.push(lines[i]); i++; }
+        i++; out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>'); continue;
+      }
+      const h = line.match(/^(#{1,6})\s+(.*)$/);
+      if (h) { out.push('<h' + h[1].length + '>' + inline(h[2]) + '</h' + h[1].length + '>'); i++; continue; }
+      if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+        const ordered = /^\s*\d+\./.test(line); const items = [];
+        while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])) { items.push('<li>' + inline(lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, '')) + '</li>'); i++; }
+        out.push(ordered ? '<ol>' + items.join('') + '</ol>' : '<ul>' + items.join('') + '</ul>'); continue;
+      }
+      if (/^\s*>\s?/.test(line)) {
+        const buf = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) { buf.push(lines[i].replace(/^\s*>\s?/, '')); i++; }
+        out.push('<blockquote><p>' + inline(buf.join(' ')) + '</p></blockquote>'); continue;
+      }
+      if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+        const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
+        const head = cells(line); i += 2; const rows = [];
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { rows.push(cells(lines[i])); i++; }
+        out.push('<table><thead><tr>' + head.map((x) => '<th>' + inline(x) + '</th>').join('') + '</tr></thead><tbody>' +
+          rows.map((r) => '<tr>' + r.map((x) => '<td>' + inline(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table>');
+        continue;
+      }
+      if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) { out.push('<hr>'); i++; continue; }
+      if (!line.trim()) { i++; continue; }
+      const buf = [];
+      while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|\s*>|\s*([-*+]|\d+\.)\s)/.test(lines[i])) { buf.push(lines[i]); i++; }
+      out.push('<p>' + inline(buf.join(' ')) + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('keydown', this._onKey);
+  }
+
+  slugify(str) {
+    return String(str).toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-') || 'section';
+  }
+
+  readFile(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => this.setState({ rawMarkdown: e.target.result, fileName: file.name, dragOver: false, activeId: null });
+    reader.readAsText(file);
+  }
+
+  buildProse(c, bodyFF, headFF, codeFF, base) {
+    if (!this.state.rawMarkdown) return { html: '', toc: [] };
+    const container = document.createElement('div');
+    container.innerHTML = this.parse(this.state.rawMarkdown);
+    const toc = []; const used = {};
+    container.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => {
+      const level = parseInt(h.tagName[1], 10);
+      let id = this.slugify(h.textContent);
+      if (used[id] != null) { used[id]++; id = id + '-' + used[id]; } else used[id] = 0;
+      h.id = id;
+      Object.assign(h.style, {
+        fontFamily: headFF, color: c.heading, fontWeight: '650', lineHeight: '1.25',
+        letterSpacing: level <= 2 ? '-0.018em' : '-0.01em',
+        margin: level === 1 ? '0 0 18px' : level === 2 ? '44px 0 16px' : '30px 0 10px',
+        fontSize: Math.round(base * (level === 1 ? 2.05 : level === 2 ? 1.5 : level === 3 ? 1.2 : 1.05)) + 'px',
+        scrollMarginTop: '90px'
+      });
+      if (level === 2) { h.style.borderTop = '1px solid ' + c.border; h.style.paddingTop = '26px'; }
+      if (level <= 3) toc.push({ id, text: h.textContent, level });
+    });
+    container.querySelectorAll('p').forEach((p) => Object.assign(p.style, { fontFamily: bodyFF, color: c.text, fontSize: base + 'px', lineHeight: '1.75', margin: '0 0 20px', textWrap: 'pretty' }));
+    container.querySelectorAll('ul,ol').forEach((l) => Object.assign(l.style, { fontFamily: bodyFF, color: c.text, fontSize: base + 'px', lineHeight: '1.75', margin: '0 0 20px', paddingLeft: '24px' }));
+    container.querySelectorAll('li').forEach((li) => { li.style.marginBottom = '7px'; li.style.paddingLeft = '4px'; });
+    container.querySelectorAll('blockquote').forEach((bq) => Object.assign(bq.style, { borderLeft: '2px solid ' + c.accent, margin: '0 0 20px', padding: '4px 0 4px 18px', color: c.textSecondary, fontFamily: bodyFF, fontSize: base + 'px', fontStyle: 'normal' }));
+    container.querySelectorAll('pre').forEach((pre) => Object.assign(pre.style, { background: c.codeBg, border: '1px solid ' + c.border, borderRadius: '10px', padding: '16px 18px', overflowX: 'auto', margin: '0 0 22px' }));
+    container.querySelectorAll('pre code').forEach((x) => Object.assign(x.style, { fontFamily: codeFF, fontSize: (base - 3) + 'px', lineHeight: '1.65', color: c.text, background: 'transparent', padding: '0' }));
+    container.querySelectorAll('code').forEach((x) => { if (x.parentElement.tagName !== 'PRE') Object.assign(x.style, { fontFamily: codeFF, fontSize: (base - 3) + 'px', background: c.codeBg, border: '1px solid ' + c.border, padding: '1.5px 5px', borderRadius: '5px', color: c.codeText }); });
+    container.querySelectorAll('table').forEach((t) => Object.assign(t.style, { borderCollapse: 'separate', borderSpacing: '0', width: '100%', margin: '0 0 22px', fontSize: (base - 2) + 'px', fontFamily: bodyFF, border: '1px solid ' + c.border, borderRadius: '10px', overflow: 'hidden' }));
+    container.querySelectorAll('th,td').forEach((x) => Object.assign(x.style, { borderBottom: '1px solid ' + c.border, padding: '10px 14px', textAlign: 'left', color: c.text }));
+    container.querySelectorAll('th').forEach((x) => { x.style.background = c.codeBg; x.style.fontWeight = '600'; x.style.color = c.heading; x.style.fontSize = (base - 3) + 'px'; x.style.letterSpacing = '.02em'; });
+    container.querySelectorAll('tr:last-child td').forEach((x) => { x.style.borderBottom = 'none'; });
+    container.querySelectorAll('a').forEach((a) => Object.assign(a.style, { color: c.accent, textDecoration: 'none', borderBottom: '1px solid ' + c.accentSoft }));
+    container.querySelectorAll('hr').forEach((hr) => Object.assign(hr.style, { border: 'none', borderTop: '1px solid ' + c.border, margin: '36px 0' }));
+    container.querySelectorAll('img').forEach((img) => Object.assign(img.style, { maxWidth: '100%', borderRadius: '10px', border: '1px solid ' + c.border }));
+    container.querySelectorAll('strong').forEach((x) => { x.style.fontWeight = '650'; x.style.color = c.heading; });
+    return { html: container.innerHTML, toc };
+  }
+
+  scrollToHeading(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({ top: Math.max(window.scrollY + el.getBoundingClientRect().top - 88, 0), behavior: 'smooth' });
+    this.setState({ tocHovered: false });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const isDark = s.theme === 'dark';
+    const accent = this.props.accent || (isDark ? 'oklch(74% 0.13 250)' : 'oklch(52% 0.15 250)');
+    const c = isDark
+      ? { bg: 'oklch(16.5% 0.006 265)', surface: 'oklch(19.5% 0.008 265)', raised: 'oklch(24% 0.01 265)', border: 'oklch(28% 0.01 265)', text: 'oklch(83% 0.005 95)', textSecondary: 'oklch(62% 0.008 265)', textFaint: 'oklch(48% 0.008 265)', heading: 'oklch(96% 0.003 95)', accent, accentSoft: 'oklch(74% 0.13 250 / .35)', codeBg: 'oklch(22% 0.009 265)', codeText: 'oklch(88% 0.02 95)' }
+      : { bg: 'oklch(98.6% 0.002 95)', surface: 'oklch(100% 0 0)', raised: 'oklch(96.5% 0.003 95)', border: 'oklch(91.5% 0.004 95)', text: 'oklch(31% 0.008 265)', textSecondary: 'oklch(52% 0.008 265)', textFaint: 'oklch(70% 0.006 265)', heading: 'oklch(19% 0.01 265)', accent, accentSoft: 'oklch(52% 0.15 250 / .3)', codeBg: 'oklch(97% 0.003 95)', codeText: 'oklch(30% 0.02 20)' };
+
+    const bodyFF = BODY_FONTS[s.fontBody] || BODY_FONTS.geist;
+    const headFF = HEADING_FONTS[s.fontHeading] || HEADING_FONTS.geist;
+    const codeFF = CODE_FONTS[s.fontCode] || CODE_FONTS.geistMono;
+    const hasFile = !!s.fileName;
+    const { html, toc } = this.buildProse(c, bodyFF, headFF, codeFF, s.fontSize);
+
+    const words = s.rawMarkdown ? s.rawMarkdown.trim().split(/\s+/).length : 0;
+    const docMeta = words ? words.toLocaleString() + ' words · ' + Math.max(1, Math.round(words / 220)) + ' min' : '';
+
+    const tocItems = toc.map((item) => {
+      const on = s.activeId === item.id;
+      return {
+        id: item.id, text: item.text,
+        onClick: () => this.scrollToHeading(item.id),
+        rowStyle: { display: 'flex', alignItems: 'center', gap: s.tocHovered ? '11px' : '0px', cursor: 'pointer', paddingLeft: (item.level - 1) * 11 + 'px', height: '14px' },
+        tickStyle: { width: item.level === 1 ? '20px' : item.level === 2 ? '14px' : '8px', height: '2px', borderRadius: '1px', background: on ? c.accent : c.textFaint, opacity: on ? 1 : (s.tocHovered ? .85 : .6), flex: 'none', transition: 'background .18s, opacity .18s, width .18s' },
+        labelStyle: { fontFamily: UI, fontSize: '12px', fontWeight: on ? 600 : 450, color: on ? c.heading : c.textSecondary, whiteSpace: 'nowrap', overflow: 'hidden', maxWidth: s.tocHovered ? '230px' : '0px', opacity: s.tocHovered ? 1 : 0, transition: 'max-width .28s cubic-bezier(.4,0,.2,1), opacity .2s' }
+      };
+    });
+
+    const iconBtn = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '7px', color: c.textSecondary, cursor: 'pointer', transition: 'background .15s, color .15s' };
+
+    return {
+      pageStyle: { minHeight: '100vh', background: c.bg, color: c.text, fontFamily: UI, display: 'flex', flexDirection: 'column', transition: 'background .25s, color .25s', '--mv-accent': c.accent, '--mv-track': c.border, '--mv-sel': c.accentSoft },
+      topBarStyle: { position: 'sticky', top: 0, zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '0 20px', height: '52px', background: isDark ? 'oklch(19.5% 0.008 265 / .82)' : 'oklch(100% 0 0 / .82)', backdropFilter: 'saturate(180%) blur(12px)', WebkitBackdropFilter: 'saturate(180%) blur(12px)', borderBottom: '1px solid ' + c.border },
+      progressStyle: { position: 'absolute', left: 0, bottom: '-1px', height: '2px', width: (s.progress * 100).toFixed(2) + '%', background: c.accent, opacity: hasFile ? 1 : 0, transition: 'width .1s linear' },
+
+      hasFile, notHasFile: !hasFile, isDark, isLight: !isDark, fileName: s.fileName, docMeta,
+      fileIconStyle: { display: 'inline-flex', color: c.textFaint },
+      filenameStyle: { fontFamily: CODE_FONTS.geistMono, fontSize: '12.5px', fontWeight: 500, color: c.heading, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '260px' },
+      metaChipStyle: { fontFamily: UI, fontSize: '11px', fontWeight: 500, color: c.textFaint, padding: '3px 8px', borderRadius: '20px', background: c.raised, whiteSpace: 'nowrap' },
+      openBtnStyle: { display: 'inline-flex', alignItems: 'center', gap: '5px', fontFamily: UI, fontSize: '12px', fontWeight: 550, color: c.textSecondary, cursor: 'pointer', padding: '5px 9px', borderRadius: '7px', transition: 'background .15s, color .15s' },
+      openBtnHover: { background: c.raised, color: c.heading },
+      wordmarkDotStyle: { width: '9px', height: '9px', borderRadius: '3px', background: c.accent },
+      wordmarkStyle: { fontFamily: UI, fontSize: '13px', fontWeight: 600, letterSpacing: '-.01em', color: c.heading },
+
+      stepSmallStyle: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '30px', height: '30px', borderRadius: '7px', fontFamily: UI, fontSize: '13px', fontWeight: 500, color: c.textSecondary, cursor: 'pointer', transition: 'background .15s, color .15s' },
+      stepBigStyle: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '30px', height: '30px', borderRadius: '7px', fontFamily: UI, fontSize: '17px', fontWeight: 600, color: c.heading, background: c.raised, cursor: 'pointer', transition: 'background .15s, color .15s' },
+      groupStyle: { display: 'flex', alignItems: 'center', gap: '1px', padding: '2px', background: c.raised, borderRadius: '9px' },
+      iconBtnStyle: { ...iconBtn, width: '26px', height: '26px' },
+      iconBtnSoloStyle: { ...iconBtn, height: '32px', width: '32px' },
+      settingsBtnStyle: { ...iconBtn, height: '32px', width: '32px', background: s.settingsOpen ? c.raised : 'transparent', color: s.settingsOpen ? c.heading : c.textSecondary },
+      iconBtnHover: { background: isDark ? 'oklch(30% 0.012 265)' : 'oklch(93% 0.004 95)', color: c.heading },
+      sizeReadoutStyle: { fontFamily: CODE_FONTS.geistMono, fontSize: '11.5px', fontWeight: 500, color: c.heading, minWidth: '18px', textAlign: 'center', fontVariantNumeric: 'tabular-nums' },
+      fontSize: s.fontSize, fontSizeLabel: s.fontSize + 'px', measure: s.measure, measureLabel: s.measure + 'px',
+
+      settingsOpen: s.settingsOpen,
+      backdropStyle: { position: 'fixed', inset: 0, zIndex: 15 },
+      panelStyle: { position: 'absolute', top: '58px', right: '20px', width: '306px', background: c.surface, border: '1px solid ' + c.border, borderRadius: '14px', boxShadow: isDark ? '0 18px 44px rgba(0,0,0,.55)' : '0 18px 44px oklch(20% 0.02 265 / .13)', padding: '14px', display: 'flex', flexDirection: 'column', gap: '9px', zIndex: 20, animation: 'mvFade .16s ease-out' },
+      sectionLabelStyle: { fontFamily: UI, fontSize: '10px', fontWeight: 600, letterSpacing: '.09em', color: c.textFaint, padding: '2px 4px' },
+      actionRowStyle: { display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '9px', cursor: 'pointer', color: c.textSecondary, transition: 'background .14s' },
+      actionRowHover: { background: c.raised },
+      actionTextStyle: { fontFamily: UI, fontSize: '13px', fontWeight: 500, color: c.heading, flex: 1 },
+      kbdStyle: { fontFamily: UI, fontSize: '10.5px', fontWeight: 500, color: c.textFaint, padding: '2px 6px', borderRadius: '5px', border: '1px solid ' + c.border },
+      dividerStyle: { height: '1px', background: c.border, margin: '4px 0' },
+
+      fieldRowStyle: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '0 4px' },
+      fieldLabelStyle: { fontFamily: UI, fontSize: '12.5px', fontWeight: 450, color: c.textSecondary },
+      selectWrapStyle: { position: 'relative', display: 'inline-flex', alignItems: 'center' },
+      selectStyle: { fontFamily: UI, fontSize: '12.5px', fontWeight: 500, color: c.heading, background: c.raised, border: '1px solid ' + c.border, borderRadius: '8px', padding: '6px 26px 6px 10px' },
+      chevronStyle: { position: 'absolute', right: '8px', display: 'inline-flex', color: c.textFaint, pointerEvents: 'none' },
+      sliderRowStyle: { display: 'flex', alignItems: 'center', gap: '10px', padding: '2px 4px' },
+      rangeStyle: { flex: 1, height: '14px' },
+      valueBadgeStyle: { fontFamily: CODE_FONTS.geistMono, fontSize: '11px', color: c.textSecondary, minWidth: '38px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' },
+      themeGridStyle: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '9px', padding: '0 4px 2px' },
+      lightSwatchStyle: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', padding: '9px', borderRadius: '10px', border: '1.5px solid ' + (isDark ? c.border : c.accent), background: isDark ? 'transparent' : 'oklch(52% 0.15 250 / .06)', cursor: 'pointer', transition: 'border-color .15s' },
+      darkSwatchStyle: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', padding: '9px', borderRadius: '10px', border: '1.5px solid ' + (isDark ? c.accent : c.border), background: isDark ? 'oklch(74% 0.13 250 / .1)' : 'transparent', cursor: 'pointer', transition: 'border-color .15s' },
+      lightSwatchInnerStyle: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '34px', borderRadius: '7px', background: 'oklch(100% 0 0)', border: '1px solid oklch(90% 0.004 95)', fontFamily: UI, fontSize: '13px', fontWeight: 600, color: 'oklch(19% 0.01 265)' },
+      darkSwatchInnerStyle: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '34px', borderRadius: '7px', background: 'oklch(19% 0.008 265)', border: '1px solid oklch(30% 0.01 265)', fontFamily: UI, fontSize: '13px', fontWeight: 600, color: 'oklch(96% 0.003 95)' },
+      swatchLabelLightStyle: { fontFamily: UI, fontSize: '11px', fontWeight: 550, color: isDark ? c.textSecondary : c.heading },
+      swatchLabelDarkStyle: { fontFamily: UI, fontSize: '11px', fontWeight: 550, color: isDark ? c.heading : c.textSecondary },
+
+      mainStyle: { flex: 1, position: 'relative', display: 'flex' },
+      proseWrapperStyle: { maxWidth: s.measure + 'px', width: '100%', margin: '0 auto', padding: '64px 28px 140px', animation: 'mvRise .3s ease-out' },
+      mdHtmlObj: { __html: html },
+
+      emptyWrapStyle: { flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '18px', minHeight: '76vh', animation: 'mvRise .35s ease-out' },
+      dropZoneStyle: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', width: '400px', padding: '52px 32px', border: '1.5px dashed ' + c.border, borderRadius: '16px', textAlign: 'center', cursor: 'pointer', background: c.surface, transition: 'border-color .18s, background .18s' },
+      dropZoneHover: { borderColor: c.accent, background: isDark ? 'oklch(21% 0.012 265)' : 'oklch(99.5% 0.002 95)' },
+      emptyIconStyle: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '52px', height: '52px', borderRadius: '14px', background: c.raised, color: c.textSecondary, marginBottom: '8px' },
+      dropTitleStyle: { fontFamily: UI, fontSize: '15.5px', fontWeight: 600, letterSpacing: '-.01em', color: c.heading },
+      dropSubStyle: { fontFamily: UI, fontSize: '12.5px', fontWeight: 450, color: c.textFaint },
+      sampleLinkStyle: { fontFamily: UI, fontSize: '12.5px', fontWeight: 500, color: c.accent, cursor: 'pointer' },
+
+      dragOver: s.dragOver,
+      dragOverlayStyle: { position: 'fixed', inset: '10px', border: '2px dashed ' + c.accent, borderRadius: '18px', background: isDark ? 'oklch(20% 0.03 250 / .55)' : 'oklch(97% 0.02 250 / .6)', backdropFilter: 'blur(2px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 30, pointerEvents: 'none' },
+      dragBadgeStyle: { display: 'inline-flex', alignItems: 'center', gap: '9px', padding: '12px 20px', borderRadius: '999px', background: c.surface, border: '1px solid ' + c.border, boxShadow: '0 12px 32px rgba(0,0,0,.2)', fontFamily: UI, fontSize: '14px', fontWeight: 600, color: c.heading },
+
+      hasToc: hasFile && tocItems.length > 0, toc: tocItems,
+      tocRailStyle: { position: 'fixed', right: '20px', top: '50%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', gap: '9px', padding: '14px 16px', borderRadius: '12px', background: s.tocHovered ? c.surface : 'transparent', border: '1px solid ' + (s.tocHovered ? c.border : 'transparent'), boxShadow: s.tocHovered ? (isDark ? '0 14px 36px rgba(0,0,0,.5)' : '0 14px 36px oklch(20% 0.02 265 / .12)') : 'none', maxHeight: '68vh', overflowY: s.tocHovered ? 'auto' : 'hidden', transition: 'background .2s, box-shadow .2s, border-color .2s', zIndex: 5 },
+
+      setFileInputRef: (el) => { this.fileInputEl = el; },
+      triggerFileInput: () => { this.setState({ settingsOpen: false }); if (this.fileInputEl) this.fileInputEl.click(); },
+      handleFileInputChange: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.readFile(f); e.target.value = ''; },
+      handleDragEnter: (e) => { e.preventDefault(); this.setState({ dragOver: true }); },
+      handleDragOver: (e) => { e.preventDefault(); },
+      handleDragLeave: (e) => { e.preventDefault(); this.setState({ dragOver: false }); },
+      handleDrop: (e) => { e.preventDefault(); this.setState({ dragOver: false }); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) this.readFile(f); },
+      loadSample: () => this.setState({ rawMarkdown: SAMPLE_MD, fileName: 'sample.md' }),
+      stepFontSmaller: () => this.setState((st) => ({ fontSize: Math.max(14, st.fontSize - 1) })),
+      stepFontBigger: () => this.setState((st) => ({ fontSize: Math.min(24, st.fontSize + 1) })),
+      toggleTheme: () => this.setState((st) => ({ theme: st.theme === 'dark' ? 'light' : 'dark' })),
+      setThemeLight: () => this.setState({ theme: 'light' }),
+      setThemeDark: () => this.setState({ theme: 'dark' }),
+      toggleSettings: () => this.setState((st) => ({ settingsOpen: !st.settingsOpen })),
+      closeSettings: () => this.setState({ settingsOpen: false }),
+      stopClick: (e) => e.stopPropagation(),
+      handlePrint: () => { this.setState({ settingsOpen: false }); setTimeout(() => window.print(), 60); },
+      handleFontBodyChange: (e) => this.setState({ fontBody: e.target.value }),
+      handleFontHeadingChange: (e) => this.setState({ fontHeading: e.target.value }),
+      handleFontCodeChange: (e) => this.setState({ fontCode: e.target.value }),
+      handleFontSizeChange: (e) => this.setState({ fontSize: parseInt(e.target.value, 10) }),
+      handleMeasureChange: (e) => this.setState({ measure: parseInt(e.target.value, 10) }),
+      tocMouseEnter: () => this.setState({ tocHovered: true }),
+      tocMouseLeave: () => this.setState({ tocHovered: false })
+    };
+  }
+}
+
+</script>
+</body>
+</html>
