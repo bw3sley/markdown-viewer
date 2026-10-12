@@ -8,7 +8,7 @@ This document is the authoritative reference for creating and extending componen
 
 | Rule | Detail |
 |---|---|
-| **File names** | `kebab-case.tsx`, e.g. `toggle-group.tsx` |
+| **File names** | `kebab-case.tsx`, e.g. `radio-group.tsx` |
 | **Exports** | Only **named exports**. No default exports. |
 | **Function style** | Components and helpers use `function Name() {}` declarations, never `const Name = () => {}`. Variant configs (`tv({...})`) and other non-function values still use `const`. |
 | **Styling** | Use `tailwind-variants` (`tv`) + the `cn` utility. Never write ad-hoc inline class concatenation. |
@@ -142,9 +142,9 @@ Tokens live in `src/index.css` and have light and dark values.
 
 | Name | Use |
 |---|---|
-| `sm` | Compact controls (stepper buttons) |
+| `sm` | Compact controls (`Button`: 26px icon square for the stepper) |
 | `md` | Default (always the default) |
-| `lg` | Larger controls (icon buttons in the top bar) |
+| `lg` | Larger controls (`Button`: 32px icon square for the top bar) |
 
 ---
 
@@ -168,7 +168,7 @@ src/components/ui/
 ├── select.tsx
 ├── separator.tsx
 ├── slider.tsx
-├── toggle-group.tsx
+├── radio-group.tsx
 ├── tooltip.tsx
 └── AGENTS.md  (this guide lives one level up, in src/components/)
 ```

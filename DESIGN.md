@@ -94,7 +94,7 @@ Hover and focus use Tailwind's `transition-colors` with `duration-150`. The TOC 
 ### UI Primitive Direction
 Reusable components live in `src/components/ui/` and follow `src/components/AGENTS.md`. They stay generic.
 
-Current primitive families: Button, Badge, Tooltip, Popover, Select, Slider, ToggleGroup, Separator, Progress.
+Current primitive families: Button, Badge, Tooltip, Popover, Select, Slider, RadioGroup, Separator, Progress.
 
 ### Feature Components
 App-specific components live in `src/components/` above the primitive layer and are single props-driven components:
