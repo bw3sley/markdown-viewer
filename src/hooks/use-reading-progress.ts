@@ -10,7 +10,9 @@ export function useReadingProgress(headingIds: string[], enabled: boolean) {
   useEffect(() => {
     setProgress(0);
     setActiveId(null);
-    if (!enabled) return;
+    if (!enabled) {
+      return;
+    }
 
     function update() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -22,7 +24,9 @@ export function useReadingProgress(headingIds: string[], enabled: boolean) {
       let next = elements[0]?.id ?? null;
       if (window.scrollY >= TOP_THRESHOLD) {
         for (const el of elements) {
-          if (el.getBoundingClientRect().top <= ACTIVE_OFFSET) next = el.id;
+          if (el.getBoundingClientRect().top <= ACTIVE_OFFSET) {
+            next = el.id;
+          }
         }
       }
       setActiveId(next);

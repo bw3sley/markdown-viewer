@@ -1,5 +1,4 @@
-import DOMPurify from "dompurify";
-import { marked } from "marked";
+import GithubSlugger from "github-slugger";
 
 export interface MarkdownHeading {
   id: string;
@@ -7,53 +6,67 @@ export interface MarkdownHeading {
   level: number;
 }
 
-export interface RenderedMarkdown {
-  html: string;
-  headings: MarkdownHeading[];
+const FENCE = /^ {0,3}(`{3,}|~{3,})/;
+const ATX_HEADING = /^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/;
+const BLOCKQUOTE_PREFIX = /^(?: {0,3}>[ \t]?)+/;
+
+function stripInlineMarkdown(source: string) {
+  return source
+    .replace(/!\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])/g, "")
+    .replace(/\[([^\]]*)\](?:\([^)]*\)|\[[^\]]*\])/g, "$1")
+    .replace(/<(https?:\/\/[^>\s]+)>/g, "$1")
+    .replace(/<\/?[a-zA-Z][^>]*>/g, "")
+    .replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, "$2")
+    .replace(/(\*\*|__)(.+?)\1/g, "$2")
+    .replace(/(\*|_)(.+?)\1/g, "$2")
+    .replace(/~~(.+?)~~/g, "$1")
+    .replace(/\\([\\`*_{}[\]()#+\-.!~>|])/g, "$1")
+    .trim();
 }
 
-const HEADING_SELECTOR = "h1,h2,h3,h4,h5,h6";
-
-function slugify(text: string) {
-  return (
-    text
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9\s-]/g, "")
-      .replace(/\s+/g, "-")
-      .replace(/-+/g, "-") || "section"
-  );
-}
-
-export function renderMarkdown(md: string): RenderedMarkdown {
-  if (!md) return { html: "", headings: [] };
-
-  const raw = marked.parse(md, { async: false });
-  const container = document.createElement("div");
-  container.innerHTML = DOMPurify.sanitize(raw);
-
+/**
+ * Collects ATX headings outside fenced code blocks. Ids follow rehype-slug,
+ * which uses a single github-slugger per document, so duplicates become
+ * `-1`, `-2`.
+ */
+export function extractHeadings(markdown: string): MarkdownHeading[] {
+  const slugger = new GithubSlugger();
   const headings: MarkdownHeading[] = [];
-  const used = new Map<string, number>();
+  let fence: string | null = null;
 
-  for (const heading of container.querySelectorAll(HEADING_SELECTOR)) {
-    const text = heading.textContent ?? "";
-    const base = slugify(text);
-    const count = used.get(base);
-    let id = base;
-    if (count === undefined) {
-      used.set(base, 0);
-    } else {
-      id = `${base}-${count + 1}`;
-      used.set(base, count + 1);
+  for (const rawLine of markdown.split(/\r?\n/)) {
+    const line = rawLine.replace(BLOCKQUOTE_PREFIX, "");
+    const fenceMatch = FENCE.exec(line);
+
+    if (fence) {
+      const closes =
+        fenceMatch !== null &&
+        fenceMatch[1][0] === fence[0] &&
+        fenceMatch[1].length >= fence.length;
+      if (closes) {
+        fence = null;
+      }
+      continue;
     }
-    heading.id = id;
-    headings.push({ id, text, level: Number(heading.tagName[1]) });
+
+    if (fenceMatch) {
+      fence = fenceMatch[1];
+      continue;
+    }
+
+    const match = ATX_HEADING.exec(line);
+    if (!match) {
+      continue;
+    }
+
+    const text = stripInlineMarkdown(match[2] ?? "");
+    headings.push({ id: slugger.slug(text), text, level: match[1].length });
   }
 
-  return { html: container.innerHTML, headings };
+  return headings;
 }
 
-export function countWords(md: string) {
-  const trimmed = md.trim();
+export function countWords(markdown: string) {
+  const trimmed = markdown.trim();
   return trimmed ? trimmed.split(/\s+/).length : 0;
 }
