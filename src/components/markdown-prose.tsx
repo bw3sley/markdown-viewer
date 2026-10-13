@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, Ref } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
@@ -8,6 +8,7 @@ export interface MarkdownProseProps {
   content: string;
   fontSize: number;
   measure: number;
+  ref?: Ref<HTMLElement>;
 }
 
 const proseClasses = cn(
@@ -39,9 +40,11 @@ export function MarkdownProse({
   content,
   fontSize,
   measure,
+  ref,
 }: MarkdownProseProps) {
   return (
     <article
+      ref={ref}
       id="mv-prose"
       className={proseClasses}
       style={

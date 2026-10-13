@@ -28,6 +28,7 @@ Stack and file layout live in `package.json` and the tree; only the non-obvious 
 - Fonts are bundled with `@fontsource` packages so the app works offline. Do not load fonts from a CDN.
 - Opening and dropping files uses `react-dropzone` on the app root. The Tauri window sets `dragDropEnabled: false` so the webview delivers normal browser drop events with `File` objects, which keeps one code path for the browser and the desktop app.
 - Markdown is rendered with `react-markdown` (+ `remark-gfm`, `rehype-slug`) and styled with `@tailwindcss/typography` mapped to the design tokens. Raw HTML in markdown is not rendered; do not add `rehype-raw`.
+- Hooks use libraries instead of hand-rolled code: `usehooks-ts` (`useLocalStorage` for settings) and `motion` (`useScroll` for reading progress). Custom hooks live in `src/hooks/`.
 - React Compiler is enabled in `vite.config.ts` (`reactCompilerPreset`). Do not use `useMemo`, `useCallback` or `memo`; write plain code.
 
 ## Path Aliases
@@ -56,6 +57,7 @@ The prototype is gone from this branch; these rules still describe how UI patter
 - Use `cn()` from `src/lib/utils.ts` for class merging.
 - Use semantic Tailwind tokens like `bg-background`, `text-foreground`, `border-border` instead of hardcoded colors.
 - Prefer Radix primitives (`radix-ui` package) for accessibility-sensitive controls such as popovers, selects, sliders and tooltips.
+- `src/lib/` holds only `utils.ts`. Other code goes in `src/hooks/`, `src/utils/`, `src/constants/` and `src/types/`.
 - Use named exports only. No default exports.
 - Write functions as `function fn() {}` declarations, not `const fn = () => {}`. Inline one-off callbacks (`array.map((x) => ...)`, `onClick={() => ...}`) are unaffected.
 - Biome is the linter and formatter. Do not add ESLint or Prettier config.

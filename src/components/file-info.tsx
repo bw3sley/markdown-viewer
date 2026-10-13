@@ -2,17 +2,13 @@ import { File, Upload } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-const WORDS_PER_MINUTE = 220;
-
 export interface FileInfoProps {
   fileName: string;
-  wordCount: number;
+  stats: { words: number; minutes: number };
   onOpenFile: () => void;
 }
 
-export function FileInfo({ fileName, wordCount, onOpenFile }: FileInfoProps) {
-  const readingMinutes = Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE));
-
+export function FileInfo({ fileName, stats, onOpenFile }: FileInfoProps) {
   return (
     <>
       <File className="size-4 shrink-0 text-muted-foreground" />
@@ -22,7 +18,7 @@ export function FileInfo({ fileName, wordCount, onOpenFile }: FileInfoProps) {
       </span>
 
       <Badge className="shrink-0">
-        {wordCount.toLocaleString()} words · {readingMinutes.toLocaleString()}{" "}
+        {stats.words.toLocaleString()} words · {stats.minutes.toLocaleString()}{" "}
         min
       </Badge>
 

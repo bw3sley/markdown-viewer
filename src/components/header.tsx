@@ -7,7 +7,7 @@ import type { Settings } from "@/types/settings";
 
 export interface HeaderProps {
   fileName: string | null;
-  wordCount: number;
+  stats: { words: number; minutes: number };
   progress: number;
   settings: Settings;
   onSettingsChange: (patch: Partial<Settings>) => void;
@@ -17,7 +17,7 @@ export interface HeaderProps {
 
 export function Header({
   fileName,
-  wordCount,
+  stats,
   progress,
   settings,
   onSettingsChange,
@@ -31,7 +31,7 @@ export function Header({
           {fileName ? (
             <FileInfo
               fileName={fileName}
-              wordCount={wordCount}
+              stats={stats}
               onOpenFile={onOpenFile}
             />
           ) : (

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { HeadingItem } from "@/components/heading-item";
-import type { MarkdownHeading } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
+import type { MarkdownHeading } from "@/utils/extract-headings";
 
 export interface TocRailProps {
   headings: MarkdownHeading[];

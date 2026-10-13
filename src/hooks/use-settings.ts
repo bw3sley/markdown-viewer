@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useLocalStorage } from "usehooks-ts";
 import {
   BODY_FONTS,
   CODE_FONTS,
@@ -8,18 +9,6 @@ import {
 import type { Settings } from "@/types/settings";
 
 const STORAGE_KEY = "markdown-viewer:settings";
-
-function load(): Settings {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
-    }
-  } catch {
-    // ignore unreadable storage
-  }
-  return DEFAULT_SETTINGS;
-}
 
 function stack(list: { value: string; stack: string }[], value: string) {
   return list.find((font) => font.value === value)?.stack ?? list[0].stack;
@@ -47,19 +36,18 @@ function apply(settings: Settings) {
 }
 
 export function useSettings() {
-  const [settings, setSettings] = useState<Settings>(load);
+  const [stored, setStored] = useLocalStorage<Partial<Settings>>(
+    STORAGE_KEY,
+    DEFAULT_SETTINGS,
+  );
+  const settings: Settings = { ...DEFAULT_SETTINGS, ...stored };
 
   useEffect(() => {
-    apply(settings);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-    } catch {
-      // ignore unwritable storage
-    }
-  }, [settings]);
+    apply({ ...DEFAULT_SETTINGS, ...stored });
+  }, [stored]);
 
   function update(patch: Partial<Settings>) {
-    setSettings((current) => ({ ...current, ...patch }));
+    setStored((current) => ({ ...DEFAULT_SETTINGS, ...current, ...patch }));
   }
 
   return { settings, update };
