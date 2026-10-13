@@ -1,5 +1,5 @@
-import { SectionLabel } from "@/components/section-label";
 import { ThemePicker } from "@/components/theme-picker";
+import { Label } from "@/components/ui/label";
 import type { Theme } from "@/types/settings";
 
 export interface ThemeSectionProps {
@@ -10,7 +10,9 @@ export interface ThemeSectionProps {
 export function ThemeSection({ value, onChange }: ThemeSectionProps) {
   return (
     <section>
-      <SectionLabel>Theme</SectionLabel>
+      <Label variant="section" size="sm">
+        Theme
+      </Label>
 
       <ThemePicker value={value} onChange={onChange} />
     </section>

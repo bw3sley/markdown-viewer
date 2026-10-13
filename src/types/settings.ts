@@ -5,8 +5,6 @@ export type CodeFont = "geistMono" | "jetbrains" | "systemMono";
 
 export interface Settings {
   theme: Theme;
-  /** CSS color overriding the theme accent, or null for the default. */
-  accent: string | null;
   fontBody: BodyFont;
   fontHeading: HeadingFont;
   fontCode: CodeFont;

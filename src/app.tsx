@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { useDropzone } from "react-dropzone";
 import { useReactToPrint } from "react-to-print";
 import { readingTime } from "reading-time-estimator";
 import { DragOverlay } from "@/components/drag-overlay";
@@ -6,22 +7,41 @@ import { EmptyState } from "@/components/empty-state";
 import { Header } from "@/components/header";
 import { MarkdownProse } from "@/components/markdown-prose";
 import { TocRail } from "@/components/toc-rail";
+import { MARKDOWN_ACCEPT } from "@/constants/markdown-accept";
 import { SAMPLE_MARKDOWN } from "@/constants/sample";
-import { useFileOpen } from "@/hooks/use-file-open";
 import { useReadingProgress } from "@/hooks/use-reading-progress";
-import { useSettings } from "@/hooks/use-settings";
+import { useFileStore } from "@/stores/file-store";
+import { useSettingsStore } from "@/stores/settings-store";
 import { extractHeadings } from "@/utils/extract-headings";
 
 export function App() {
-  const { settings, update } = useSettings();
-  const {
-    file,
-    isDragActive,
-    openFile,
-    getRootProps,
-    getInputProps,
-    loadSample,
-  } = useFileOpen();
+  const { settings, update } = useSettingsStore();
+  const { file, setFile, loadSample } = useFileStore();
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle(
+      "dark",
+      settings.theme === "dark",
+    );
+  }, [settings.theme]);
+
+  async function handleDropAccepted(files: File[]) {
+    const [first] = files;
+
+    if (!first) {
+      return;
+    }
+
+    setFile({ name: first.name, content: await first.text() });
+  }
+
+  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
+    accept: MARKDOWN_ACCEPT,
+    multiple: false,
+    noClick: true,
+    noKeyboard: true,
+    onDropAccepted: handleDropAccepted,
+  });
 
   const proseRef = useRef<HTMLElement>(null);
   const print = useReactToPrint({
@@ -54,7 +74,7 @@ export function App() {
         progress={progress}
         settings={settings}
         onSettingsChange={update}
-        onOpenFile={openFile}
+        onOpenFile={open}
         onPrint={handlePrint}
       />
 
@@ -63,12 +83,11 @@ export function App() {
           <MarkdownProse
             ref={proseRef}
             content={file.content}
-            fontSize={settings.fontSize}
-            measure={settings.measure}
+            settings={settings}
           />
         ) : (
           <EmptyState
-            onOpenFile={openFile}
+            onOpenFile={open}
             onLoadSample={() => loadSample(SAMPLE_MARKDOWN)}
           />
         )}

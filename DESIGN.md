@@ -15,7 +15,7 @@ Markdown Viewer is a quiet desktop reader for markdown files. You open or drop a
 The visual language is calm and editorial: a warm off-white (or deep slate) canvas, one accent color, soft rounded surfaces, generous reading margins, and a frosted sticky header.
 
 **Key Characteristics:**
-- Light and dark themes, both token-driven; the user can pick the accent.
+- Light and dark themes, both token-driven.
 - Soft geometry: small controls use `rounded-md`/`rounded-lg`, panels `rounded-2xl`.
 - Borders and surface contrast first; shadows only on floating panels.
 - Tight, quiet UI chrome (`text-xxs` to `text-sm`) around a large, readable prose column.
@@ -39,7 +39,6 @@ All colors are semantic tokens defined as CSS variables in `src/index.css` (oklc
 | `code` | `oklch(97% 0.003 95)` | `oklch(22% 0.009 265)` | Code and table header fill |
 | `code-foreground` | `oklch(30% 0.02 20)` | `oklch(88% 0.02 95)` | Inline code text |
 
-The accent has four presets: `#3b6fd4`, `#2f7d5f`, `#8a4fbd`, `#c2603a`.
 
 ## Typography
 
@@ -94,7 +93,7 @@ Hover and focus use Tailwind's `transition-colors` with `duration-150`. The TOC 
 ### UI Primitive Direction
 Reusable components live in `src/components/ui/` and follow `src/components/AGENTS.md`. They stay generic.
 
-Current primitive families: Button, Badge, Tooltip, Popover, Select, Slider, RadioGroup, Separator, Progress.
+Current primitive families: Button, Badge, Label, Tooltip, Popover, Select, Slider, RadioGroup, Separator, Progress.
 
 ### Feature Components
 App-specific components live in `src/components/` above the primitive layer and are single props-driven components:

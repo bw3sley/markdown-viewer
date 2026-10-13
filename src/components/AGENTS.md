@@ -165,6 +165,7 @@ src/components/
 ├── ui/                      core primitives (the only subfolder)
 │   ├── badge.tsx
 │   ├── button.tsx
+│   ├── label.tsx
 │   ├── popover.tsx
 │   ├── progress.tsx
 │   ├── radio-group.tsx
@@ -181,7 +182,6 @@ src/components/
 ├── theme-toggle-button.tsx
 ├── settings-popover.tsx
 ├── settings-panel.tsx
-├── section-label.tsx
 ├── document-section.tsx
 ├── typography-section.tsx
 ├── font-select.tsx

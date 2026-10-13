@@ -23,6 +23,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@tauri-apps/api": "^2",
     "clsx": "^2.1.1",
+    "immer": "^11.1.21",
     "lucide-react": "^1.55.0",
     "motion": "^14.1.0",
     "radix-ui": "^1.8.1",
@@ -40,8 +41,8 @@
     "tailwind-variants": "^3.3.1",
     "tailwindcss": "^4.3.3",
     "unified": "^11.0.5",
-    "usehooks-ts": "^3.1.1",
-    "vfile": "^6.0.3"
+    "vfile": "^6.0.3",
+    "zustand": "^5.0.15"
   },
   "devDependencies": {
     "@babel/core": "^8.0.7",

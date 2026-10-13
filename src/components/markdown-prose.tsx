@@ -2,12 +2,14 @@ import type { CSSProperties, Ref } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import { BODY_FONTS, CODE_FONTS, HEADING_FONTS } from "@/constants/settings";
 import { cn } from "@/lib/utils";
+import type { Settings } from "@/types/settings";
+import { fontStack } from "@/utils/font-stack";
 
 export interface MarkdownProseProps {
   content: string;
-  fontSize: number;
-  measure: number;
+  settings: Settings;
   ref?: Ref<HTMLElement>;
 }
 
@@ -36,12 +38,7 @@ const proseClasses = cn(
   "[&_tbody_tr:last-child_td]:border-b-0",
 );
 
-export function MarkdownProse({
-  content,
-  fontSize,
-  measure,
-  ref,
-}: MarkdownProseProps) {
+export function MarkdownProse({ content, settings, ref }: MarkdownProseProps) {
   return (
     <article
       ref={ref}
@@ -49,8 +46,11 @@ export function MarkdownProse({
       className={proseClasses}
       style={
         {
-          maxWidth: `calc(${measure}px + 3.5rem)`,
-          "--prose-size": `${fontSize}px`,
+          maxWidth: `calc(${settings.measure}px + 3.5rem)`,
+          "--prose-size": `${settings.fontSize}px`,
+          "--reader-body": fontStack(BODY_FONTS, settings.fontBody),
+          "--reader-heading": fontStack(HEADING_FONTS, settings.fontHeading),
+          "--reader-code": fontStack(CODE_FONTS, settings.fontCode),
         } as CSSProperties
       }
     >

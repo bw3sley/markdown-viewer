@@ -1,6 +1,6 @@
 import { FontSelect } from "@/components/font-select";
-import { SectionLabel } from "@/components/section-label";
 import { SliderRow } from "@/components/slider-row";
+import { Label } from "@/components/ui/label";
 import {
   BODY_FONTS,
   CODE_FONTS,
@@ -24,7 +24,9 @@ export function TypographySection({
 }: TypographySectionProps) {
   return (
     <section>
-      <SectionLabel>Typography</SectionLabel>
+      <Label variant="section" size="sm">
+        Typography
+      </Label>
 
       <FontSelect
         label="Body"

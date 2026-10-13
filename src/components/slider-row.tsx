@@ -1,3 +1,4 @@
+import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 
 export interface SliderRowProps {
@@ -19,9 +20,7 @@ export function SliderRow({
 }: SliderRowProps) {
   return (
     <div className="flex items-center gap-3 px-1 py-1.5">
-      <span className="w-16 shrink-0 text-muted-foreground text-xs">
-        {label}
-      </span>
+      <Label className="w-16 shrink-0">{label}</Label>
 
       <Slider
         aria-label={label}

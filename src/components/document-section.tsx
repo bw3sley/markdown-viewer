@@ -1,7 +1,7 @@
 import { Printer, Upload } from "lucide-react";
-import { SectionLabel } from "@/components/section-label";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 
 export interface DocumentSectionProps {
   onOpenFile: () => void;
@@ -11,7 +11,9 @@ export interface DocumentSectionProps {
 export function DocumentSection({ onOpenFile, onPrint }: DocumentSectionProps) {
   return (
     <section>
-      <SectionLabel>Document</SectionLabel>
+      <Label variant="section" size="sm">
+        Document
+      </Label>
 
       <Button
         className="w-full justify-start gap-2.5 rounded-lg px-2.5 py-2 text-heading text-sm"

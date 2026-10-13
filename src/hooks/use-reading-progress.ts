@@ -32,7 +32,7 @@ export function useReadingProgress(headingIds: string[], enabled: boolean) {
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     setProgress(clamp(value));
   });
-  
+
   useMotionValueEvent(scrollY, "change", (value) => {
     setActiveId(findActiveId(headingIds, value));
   });

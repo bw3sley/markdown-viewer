@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { Label } from "@/components/ui/label";
 import {
   SelectContent,
   SelectItem,
@@ -19,12 +21,14 @@ export function FontSelect({
   options,
   onChange,
 }: FontSelectProps) {
+  const id = useId();
+
   return (
     <div className="flex items-center justify-between gap-3 px-1 py-1">
-      <span className="text-muted-foreground text-xs">{label}</span>
+      <Label htmlFor={id}>{label}</Label>
 
       <SelectRoot value={value} onValueChange={onChange}>
-        <SelectTrigger aria-label={label} className="w-36">
+        <SelectTrigger id={id} className="w-36">
           <SelectValue />
         </SelectTrigger>
 

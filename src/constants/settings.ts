@@ -7,7 +7,6 @@ import type {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: "light",
-  accent: null,
   fontBody: "geist",
   fontHeading: "geist",
   fontCode: "geistMono",
@@ -20,8 +19,6 @@ export const FONT_SIZE_MAX = 24;
 export const MEASURE_MIN = 600;
 export const MEASURE_MAX = 1000;
 export const MEASURE_STEP = 20;
-
-export const ACCENT_PRESETS = ["#3b6fd4", "#2f7d5f", "#8a4fbd", "#c2603a"];
 
 const GEIST = '"Geist Variable", -apple-system, BlinkMacSystemFont, sans-serif';
 const PLEX = '"IBM Plex Sans", -apple-system, sans-serif';
