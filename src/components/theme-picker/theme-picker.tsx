@@ -1,5 +1,5 @@
-import { RadioGroupItem, RadioGroupRoot } from "@/components/ui/radio-group";
-import { cn } from "@/lib/utils";
+import { ThemeOption } from "@/components/theme-picker/theme-option";
+import { RadioGroupRoot } from "@/components/ui/radio-group";
 import type { Theme } from "@/types/settings";
 
 const THEMES: { value: Theme; label: string; preview: string }[] = [
@@ -28,28 +28,13 @@ export function ThemePicker({ value, onChange }: ThemePickerProps) {
       aria-label="Theme"
     >
       {THEMES.map((theme) => (
-        <RadioGroupItem
+        <ThemeOption
           key={theme.value}
           value={theme.value}
-          data-testid={`theme-${theme.value}`}
-        >
-          <span
-            className={cn(
-              "flex h-9 w-full items-center justify-center rounded-lg border font-semibold text-sm",
-              theme.preview,
-            )}
-          >
-            Aa
-          </span>
-          <span
-            className={cn(
-              "font-medium",
-              value === theme.value ? "text-heading" : "text-muted-foreground",
-            )}
-          >
-            {theme.label}
-          </span>
-        </RadioGroupItem>
+          label={theme.label}
+          preview={theme.preview}
+          selected={value === theme.value}
+        />
       ))}
     </RadioGroupRoot>
   );

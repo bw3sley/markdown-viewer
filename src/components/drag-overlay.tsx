@@ -5,7 +5,9 @@ export interface DragOverlayProps {
 }
 
 export function DragOverlay({ visible }: DragOverlayProps) {
-  if (!visible) return null;
+  if (!visible) {
+    return null;
+  }
 
   return (
     <div className="pointer-events-none fixed inset-2 z-30 flex items-center justify-center rounded-2xl border-2 border-accent border-dashed bg-accent/10 backdrop-blur-sm print:hidden">

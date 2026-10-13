@@ -17,6 +17,7 @@ This document is the authoritative reference for creating and extending componen
 | **Composition** | If a component is more than one DOM element working together (popover, select, tooltip), use the composition pattern: `ComponentRoot`, `ComponentTrigger`, `ComponentContent`... Simple leaf elements like `Button` and `Badge` do not need it. Composition lives only in `ui/`; feature components above it are single props-driven components. |
 | **Radix UI** | Import from the unified package: `import { Popover as PopoverPrimitive } from "radix-ui"`. Prefer Radix for focus traps, ARIA and portals. |
 | **`cn` usage** | Always call `cn(variantResult, className)` in that order. |
+| **One component per file** | One component per file; sub-components get their own file; a feature with sub-components lives in a folder named after it. No barrel/index files; import with full `@/` paths. |
 | **Icons** | `lucide-react` only. Size icons from the component via `[&_svg]:size-*`. |
 | **Sizes** | Tailwind scale values only. No arbitrary values like `text-[11px]`. 10px is `text-xxs`. |
 
@@ -144,7 +145,7 @@ Tokens live in `src/index.css` and have light and dark values.
 |---|---|
 | `sm` | Compact controls (`Button`: 26px icon square for the stepper) |
 | `md` | Default (always the default) |
-| `lg` | Larger controls (`Button`: 32px icon square for the top bar) |
+| `lg` | Larger controls (`Button`: 32px icon square for the header) |
 
 ---
 
@@ -160,32 +161,38 @@ Tokens live in `src/index.css` and have light and dark values.
 ## File Structure Summary
 
 ```
-src/components/ui/
-├── badge.tsx
-├── button.tsx
-├── popover.tsx
-├── progress.tsx
-├── select.tsx
-├── separator.tsx
-├── slider.tsx
-├── radio-group.tsx
-├── tooltip.tsx
-└── AGENTS.md  (this guide lives one level up, in src/components/)
+src/components/
+├── ui/                      primitives (flat, one file each)
+│   ├── badge.tsx
+│   ├── button.tsx
+│   ├── popover.tsx
+│   ├── progress.tsx
+│   ├── radio-group.tsx
+│   ├── select.tsx
+│   ├── separator.tsx
+│   ├── slider.tsx
+│   └── tooltip.tsx
+├── header/                  feature with sub-components: folder named after it
+│   ├── header.tsx           the feature component (Header)
+│   ├── header-actions.tsx
+│   ├── header-brand.tsx
+│   ├── header-file-info.tsx
+│   ├── reading-progress-bar.tsx
+│   ├── settings-popover.tsx
+│   └── theme-toggle-button.tsx
+├── settings-panel/
+├── toc-rail/
+├── theme-picker/
+├── font-size-stepper/
+├── drag-overlay.tsx         feature without sub-components stays flat
+├── empty-state.tsx
+└── AGENTS.md  (this guide)
 ```
+
+Import with full paths: `import { Header } from "@/components/header/header";`.
 
 ---
 
-## Test Hooks
-
-Interactive elements exercised by E2E tests carry a kebab-case `data-testid` describing the element's role, e.g. `open-file-button`. Add it only to elements a test targets.
-
 ## Testing
 
-**Primitives in this folder do not need unit tests.** Verify them by rendering every variant and size on a temporary catalog view or the first screen that uses them, plus `npm run lint` and `npm run build`. Remove the temporary view before committing.
-
-Tests for feature components and logic use **Vitest** + **Testing Library**, with the spec beside its source (`toc-rail.spec.tsx` beside `toc-rail.tsx`).
-
-- Wrap cases in `describe('<ComponentName>')`.
-- Every test uses `it()`, not `test()`.
-- Test names start with `"should be able to"`.
-- Use `@testing-library/react` and `@testing-library/jest-dom`.
+Tests are not set up yet.

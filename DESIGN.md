@@ -12,7 +12,7 @@ Markdown Viewer is a quiet desktop reader for markdown files. You open or drop a
 
 **Product boundaries (current):** one document at a time, no editing, no tabs, no search, no sync.
 
-The visual language is calm and editorial: a warm off-white (or deep slate) canvas, one accent color, soft rounded surfaces, generous reading margins, and a frosted sticky top bar.
+The visual language is calm and editorial: a warm off-white (or deep slate) canvas, one accent color, soft rounded surfaces, generous reading margins, and a frosted sticky header.
 
 **Key Characteristics:**
 - Light and dark themes, both token-driven; the user can pick the accent.
@@ -62,8 +62,8 @@ Base size is a user setting (14 to 24px). Ratios: h1 2.05x, h2 1.5x, h3 1.2x, h4
 
 Follow Tailwind's spacing scale. Snap prototype values to the closest utility.
 
-- Top bar: `h-13`, sticky, `px-5`, frosted (`bg-surface/80 backdrop-blur`), bottom border.
-- Settings panel: `w-76`, `p-3.5`, `rounded-2xl`, opens under the top bar, right aligned.
+- Header: `h-13`, sticky, `px-5`, frosted (`bg-surface/80 backdrop-blur`), bottom border.
+- Settings panel: `w-76`, `p-3.5`, `rounded-2xl`, opens under the header, right aligned.
 - Drop zone: `w-116`, dashed border, `rounded-2xl`.
 - Prose column: centered, width set by the user (600 to 1000px, step 20), `px-7 pt-16 pb-36`.
 - TOC rail: fixed to the right edge, vertically centered, expands on hover.
@@ -98,7 +98,7 @@ Current primitive families: Button, Badge, Tooltip, Popover, Select, Slider, Rad
 
 ### Feature Components
 App-specific components live in `src/components/` above the primitive layer and are single props-driven components:
-- **Chrome:** top bar, font size stepper, settings panel, theme picker
+- **Chrome:** header, font size stepper, settings panel, theme picker
 - **Reader:** markdown prose, TOC rail
 - **Empty and drag states:** empty state (drop zone), drag overlay
 
@@ -124,7 +124,7 @@ App-specific components live in `src/components/` above the primitive layer and 
 ## Responsive Behavior
 - **Narrow windows (< 768px):** prose padding stays `px-7`, the settings panel is capped to the viewport width, the TOC rail stays collapsed to ticks.
 - **Wide windows:** the prose column stays at the chosen width, centered.
-- **Print:** top bar, TOC rail, settings and progress bar are hidden; the prose uses the full page width with no padding.
+- **Print:** header, TOC rail, settings and progress bar are hidden; the prose uses the full page width with no padding.
 
 ## Iteration Guide
 1. Start from the semantic tokens in `src/index.css`.

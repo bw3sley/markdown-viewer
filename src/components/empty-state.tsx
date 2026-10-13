@@ -18,13 +18,16 @@ export function EmptyState({ onOpenFile, onLoadSample }: EmptyStateProps) {
         <span className="mb-2 inline-flex size-13 items-center justify-center rounded-2xl bg-raised text-muted-foreground">
           <FileText className="size-6" />
         </span>
+
         <span className="font-semibold text-base text-heading">
           Drop a markdown file
         </span>
+
         <span className="text-faint-foreground text-xs">
           or click to browse — .md and .markdown
         </span>
       </button>
+
       <Button variant="link" onClick={onLoadSample} data-testid="load-sample">
         Load a sample document
       </Button>
