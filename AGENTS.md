@@ -17,7 +17,6 @@ npm run tauri build   # bundle the desktop app
 npm run lint          # lint + format check via Biome
 npm run format        # format via Biome
 npm run lint:fix      # apply Biome fixes
-npm run test          # Vitest
 ```
 
 ## Stack notes
@@ -27,8 +26,9 @@ Stack and file layout live in `package.json` and the tree; only the non-obvious 
 - Tauri v2 + Vite + React 19; Tailwind v4 with CSS variable theme tokens in `src/index.css`.
 - Light and dark themes are toggled by the `dark` class on `<html>`; the accent color is the `--accent` variable.
 - Fonts are bundled with `@fontsource` packages so the app works offline. Do not load fonts from a CDN.
-- Opening files uses the Tauri dialog plugin. Drag and drop uses the Tauri webview drag-drop event, because browser drag events do not expose file paths.
-- Rendered markdown is always sanitized with DOMPurify before it reaches the DOM.
+- Opening and dropping files uses `react-dropzone` on the app root. The Tauri window sets `dragDropEnabled: false` so the webview delivers normal browser drop events with `File` objects, which keeps one code path for the browser and the desktop app.
+- Markdown is rendered with `react-markdown` (+ `remark-gfm`, `rehype-slug`) and styled with `@tailwindcss/typography` mapped to the design tokens. Raw HTML in markdown is not rendered; do not add `rehype-raw`.
+- React Compiler is enabled in `vite.config.ts` (`reactCompilerPreset`). Do not use `useMemo`, `useCallback` or `memo`; write plain code.
 
 ## Path Aliases
 
@@ -59,6 +59,15 @@ The prototype is gone from this branch; these rules still describe how UI patter
 - Use named exports only. No default exports.
 - Write functions as `function fn() {}` declarations, not `const fn = () => {}`. Inline one-off callbacks (`array.map((x) => ...)`, `onClick={() => ...}`) are unaffected.
 - Biome is the linter and formatter. Do not add ESLint or Prettier config.
+- Always use braces and line breaks for `if`, never a single-line `if (x) return null;`. Enforced by Biome (`useBlockStatements`), along with no nested ternaries and no `else` after `return`:
+
+  ```ts
+  if (condition) {
+    return null;
+  }
+  ```
+
+- One component per file. Sub-components get their own file; a feature with sub-components lives in a folder named after it.
 
 ## Folder Rules
 

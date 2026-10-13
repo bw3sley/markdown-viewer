@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BODY_FONTS,
   CODE_FONTS,
@@ -12,7 +12,9 @@ const STORAGE_KEY = "markdown-viewer:settings";
 function load(): Settings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    if (raw) {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    }
   } catch {
     // ignore unreadable storage
   }
@@ -56,9 +58,9 @@ export function useSettings() {
     }
   }, [settings]);
 
-  const update = useCallback((patch: Partial<Settings>) => {
+  function update(patch: Partial<Settings>) {
     setSettings((current) => ({ ...current, ...patch }));
-  }, []);
+  }
 
   return { settings, update };
 }
