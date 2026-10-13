@@ -4,7 +4,6 @@ export type HeadingFont = "geist" | "grotesk" | "newsreader" | "plex";
 export type CodeFont = "geistMono" | "jetbrains" | "systemMono";
 
 export interface Settings {
-  theme: Theme;
   fontBody: BodyFont;
   fontHeading: HeadingFont;
   fontCode: CodeFont;

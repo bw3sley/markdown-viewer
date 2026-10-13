@@ -1,19 +1,15 @@
 import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import {
   TooltipContent,
   TooltipRoot,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { Theme } from "@/types/settings";
 
-export interface ThemeToggleButtonProps {
-  theme: Theme;
-  onChange: (theme: Theme) => void;
-}
-
-export function ThemeToggleButton({ theme, onChange }: ThemeToggleButtonProps) {
-  const isDark = theme === "dark";
+export function ThemeToggleButton() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   return (
     <TooltipRoot>
@@ -22,7 +18,7 @@ export function ThemeToggleButton({ theme, onChange }: ThemeToggleButtonProps) {
           size="lg"
           aria-label="Toggle theme"
           data-testid="theme-toggle"
-          onClick={() => onChange(isDark ? "light" : "dark")}
+          onClick={() => setTheme(isDark ? "light" : "dark")}
         >
           {isDark ? <Sun /> : <Moon />}
         </Button>

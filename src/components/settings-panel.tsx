@@ -27,10 +27,7 @@ export function SettingsPanel({
 
       <Separator />
 
-      <ThemeSection
-        value={settings.theme}
-        onChange={(theme) => onChange({ theme })}
-      />
+      <ThemeSection />
     </div>
   );
 }

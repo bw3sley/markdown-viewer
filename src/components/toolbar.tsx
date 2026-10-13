@@ -26,10 +26,7 @@ export function Toolbar({
         onChange={(fontSize) => onSettingsChange({ fontSize })}
       />
 
-      <ThemeToggleButton
-        theme={settings.theme}
-        onChange={(theme) => onSettingsChange({ theme })}
-      />
+      <ThemeToggleButton />
 
       <SettingsPopover
         settings={settings}

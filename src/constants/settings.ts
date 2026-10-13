@@ -6,7 +6,6 @@ import type {
 } from "@/types/settings";
 
 export const DEFAULT_SETTINGS: Settings = {
-  theme: "light",
   fontBody: "geist",
   fontHeading: "geist",
   fontCode: "geistMono",

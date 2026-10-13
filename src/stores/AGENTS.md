@@ -4,10 +4,10 @@ Zustand + Immer. One file per store, named `<name>-store.ts`, each exporting a `
 
 ## Scope
 
-- Stores hold app state only: the user's settings (persisted) and the opened file.
+- Stores hold app state only: the user's reader settings (fonts, size, width; persisted) and the opened file.
 - Drag state (`isDragActive`) and the file picker come straight from `react-dropzone` in `src/app.tsx`; do not mirror them in a store.
 - Values derived from the DOM, such as scroll progress, live in hooks (`src/hooks/`), not in stores.
-- Applying settings is done by the components: `src/app.tsx` toggles the `dark` class on `<html>` in a layout effect, and `MarkdownProse` sets the reader font variables and size inline on the article. Stores stay free of DOM side effects.
+- The theme is not in a store: `next-themes` owns it (`ThemeProvider` in `src/main.tsx`, `useTheme()` in `ThemeToggleButton` and `ThemeSection`). `MarkdownProse` sets the reader font variables and size inline on the article. Stores stay free of DOM side effects.
 
 ## Pattern
 

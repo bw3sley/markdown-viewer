@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import { useDropzone } from "react-dropzone";
 import { useReactToPrint } from "react-to-print";
 import { readingTime } from "reading-time-estimator";
@@ -17,13 +17,6 @@ import { extractHeadings } from "@/utils/extract-headings";
 export function App() {
   const { settings, update } = useSettingsStore();
   const { file, setFile, loadSample } = useFileStore();
-
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle(
-      "dark",
-      settings.theme === "dark",
-    );
-  }, [settings.theme]);
 
   async function handleDropAccepted(files: File[]) {
     const [first] = files;
