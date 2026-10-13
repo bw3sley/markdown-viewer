@@ -27,9 +27,8 @@ export function HeadingItem({
       type="button"
       onClick={onSelect}
       className={cn(
-        "flex h-3.5 shrink-0 cursor-pointer items-center outline-none",
-        indent[level],
-        hovered ? "gap-2.5" : "gap-0",
+        "flex shrink-0 cursor-pointer items-center outline-none",
+        hovered ? ["h-3.5 gap-2.5", indent[level]] : "h-2 justify-end",
       )}
     >
       <Tick level={level} active={active} hovered={hovered} />

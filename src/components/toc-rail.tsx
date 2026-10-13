@@ -39,10 +39,10 @@ export function TocRail({ headings, activeId }: TocRailProps) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={cn(
-        "fixed top-1/2 right-5 z-0 flex max-h-2/3 -translate-y-1/2 flex-col gap-2 rounded-xl border border-transparent px-4 py-3.5 transition-[background-color,box-shadow,border-color] duration-200 print:hidden",
+        "fixed top-1/2 right-5 z-0 flex max-h-2/3 -translate-y-1/2 flex-col rounded-xl border border-transparent px-4 py-3.5 transition-[background-color,box-shadow,border-color] duration-200 print:hidden",
         hovered
-          ? "overflow-y-auto border-border bg-surface shadow-xl"
-          : "overflow-hidden",
+          ? "gap-2 overflow-y-auto border-border bg-surface shadow-xl"
+          : "gap-1 overflow-hidden",
       )}
     >
       {items.map((item) => (
