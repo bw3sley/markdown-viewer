@@ -1,4 +1,4 @@
-export function HeaderBrand() {
+export function Wordmark() {
   return (
     <div className="flex items-center gap-2">
       <span className="size-2 rounded-sm bg-accent" />

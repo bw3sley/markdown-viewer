@@ -1,4 +1,4 @@
-import { TocRailTick } from "@/components/toc-rail/toc-rail-tick";
+import { Tick } from "@/components/tick";
 import { cn } from "@/lib/utils";
 
 const indent: Record<number, string> = {
@@ -7,7 +7,7 @@ const indent: Record<number, string> = {
   3: "pl-5.5",
 };
 
-export interface TocRailItemProps {
+export interface HeadingItemProps {
   text: string;
   level: number;
   active: boolean;
@@ -15,13 +15,13 @@ export interface TocRailItemProps {
   onSelect: () => void;
 }
 
-export function TocRailItem({
+export function HeadingItem({
   text,
   level,
   active,
   hovered,
   onSelect,
-}: TocRailItemProps) {
+}: HeadingItemProps) {
   return (
     <button
       type="button"
@@ -32,7 +32,7 @@ export function TocRailItem({
         hovered ? "gap-2.5" : "gap-0",
       )}
     >
-      <TocRailTick level={level} active={active} hovered={hovered} />
+      <Tick level={level} active={active} hovered={hovered} />
 
       <span
         className={cn(

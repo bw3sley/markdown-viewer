@@ -1,6 +1,6 @@
-import { DocumentSection } from "@/components/settings-panel/document-section";
-import { ThemeSection } from "@/components/settings-panel/theme-section";
-import { TypographySection } from "@/components/settings-panel/typography-section";
+import { DocumentSection } from "@/components/document-section";
+import { ThemeSection } from "@/components/theme-section";
+import { TypographySection } from "@/components/typography-section";
 import { Separator } from "@/components/ui/separator";
 import type { Settings } from "@/types/settings";
 

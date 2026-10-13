@@ -1,4 +1,4 @@
-import { ThemeOption } from "@/components/theme-picker/theme-option";
+import { SwatchCard } from "@/components/swatch-card";
 import { RadioGroupRoot } from "@/components/ui/radio-group";
 import type { Theme } from "@/types/settings";
 
@@ -28,7 +28,7 @@ export function ThemePicker({ value, onChange }: ThemePickerProps) {
       aria-label="Theme"
     >
       {THEMES.map((theme) => (
-        <ThemeOption
+        <SwatchCard
           key={theme.value}
           value={theme.value}
           label={theme.label}

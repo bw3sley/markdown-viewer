@@ -4,17 +4,13 @@ import { Button } from "@/components/ui/button";
 
 const WORDS_PER_MINUTE = 220;
 
-export interface HeaderFileInfoProps {
+export interface FileInfoProps {
   fileName: string;
   wordCount: number;
   onOpenFile: () => void;
 }
 
-export function HeaderFileInfo({
-  fileName,
-  wordCount,
-  onOpenFile,
-}: HeaderFileInfoProps) {
+export function FileInfo({ fileName, wordCount, onOpenFile }: FileInfoProps) {
   const readingMinutes = Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE));
 
   return (

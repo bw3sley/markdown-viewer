@@ -6,13 +6,13 @@ const tickWidth: Record<number, string> = {
   3: "w-2",
 };
 
-export interface TocRailTickProps {
+export interface TickProps {
   level: number;
   active: boolean;
   hovered: boolean;
 }
 
-export function TocRailTick({ level, active, hovered }: TocRailTickProps) {
+export function Tick({ level, active, hovered }: TickProps) {
   return (
     <span
       className={cn(

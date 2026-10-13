@@ -2,19 +2,19 @@ import { RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 import type { Theme } from "@/types/settings";
 
-export interface ThemeOptionProps {
+export interface SwatchCardProps {
   value: Theme;
   label: string;
   preview: string;
   selected: boolean;
 }
 
-export function ThemeOption({
+export function SwatchCard({
   value,
   label,
   preview,
   selected,
-}: ThemeOptionProps) {
+}: SwatchCardProps) {
   return (
     <RadioGroupItem value={value} data-testid={`theme-${value}`}>
       <span

@@ -1,6 +1,6 @@
-import { FontSelect } from "@/components/settings-panel/font-select";
-import { SectionLabel } from "@/components/settings-panel/section-label";
-import { SliderRow } from "@/components/settings-panel/slider-row";
+import { FontSelect } from "@/components/font-select";
+import { SectionLabel } from "@/components/section-label";
+import { SliderRow } from "@/components/slider-row";
 import {
   BODY_FONTS,
   CODE_FONTS,

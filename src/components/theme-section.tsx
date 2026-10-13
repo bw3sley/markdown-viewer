@@ -1,5 +1,5 @@
-import { SectionLabel } from "@/components/settings-panel/section-label";
-import { ThemePicker } from "@/components/theme-picker/theme-picker";
+import { SectionLabel } from "@/components/section-label";
+import { ThemePicker } from "@/components/theme-picker";
 import type { Theme } from "@/types/settings";
 
 export interface ThemeSectionProps {

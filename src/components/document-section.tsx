@@ -1,5 +1,5 @@
 import { Printer, Upload } from "lucide-react";
-import { SectionLabel } from "@/components/settings-panel/section-label";
+import { SectionLabel } from "@/components/section-label";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 

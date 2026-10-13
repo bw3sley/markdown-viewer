@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TocRailItem } from "@/components/toc-rail/toc-rail-item";
+import { HeadingItem } from "@/components/heading-item";
 import type { MarkdownHeading } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +46,7 @@ export function TocRail({ headings, activeId }: TocRailProps) {
       )}
     >
       {items.map((item) => (
-        <TocRailItem
+        <HeadingItem
           key={item.id}
           text={item.text}
           level={item.level}

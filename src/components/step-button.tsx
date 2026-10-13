@@ -6,19 +6,19 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-export interface StepperButtonProps {
+export interface StepButtonProps {
   label: string;
   disabled: boolean;
   onClick: () => void;
   children: ReactNode;
 }
 
-export function StepperButton({
+export function StepButton({
   label,
   disabled,
   onClick,
   children,
-}: StepperButtonProps) {
+}: StepButtonProps) {
   return (
     <TooltipRoot>
       <TooltipTrigger asChild>

@@ -42,7 +42,7 @@ For UI, layout, styling, and visual refinement work, read and follow `@DESIGN.md
 
 The prototype is gone from this branch; these rules still describe how UI patterns were translated.
 
-- Translate repeated patterns into `src/components/ui/` primitives; translate one-off markup into feature components that compose those primitives.
+- Translate repeated patterns into `src/components/ui/` primitives; translate one-off markup into feature components, flat in `src/components/`, that compose those primitives.
 - Create a shared `/ui` component only when the pattern is generic (no Markdown Viewer meaning) **and** the live UI renders it. Do not add primitives speculatively.
 - Feature components are single props-driven components. Do not build Root/Part composition above the `/ui` layer.
 - Inline `style` values from the prototype become semantic token utilities; never copy color values into components.
@@ -67,7 +67,7 @@ The prototype is gone from this branch; these rules still describe how UI patter
   }
   ```
 
-- One component per file. Sub-components get their own file; a feature with sub-components lives in a folder named after it.
+- One component per file. Sub-components get their own file. Only core primitives live in a subfolder (`src/components/ui/`); every other component sits flat in `src/components/`, with no feature folders and no parent-name prefixes in file names (`file-info.tsx`, not `header-file-info.tsx`).
 
 ## Folder Rules
 

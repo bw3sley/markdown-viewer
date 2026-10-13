@@ -17,7 +17,7 @@ This document is the authoritative reference for creating and extending componen
 | **Composition** | If a component is more than one DOM element working together (popover, select, tooltip), use the composition pattern: `ComponentRoot`, `ComponentTrigger`, `ComponentContent`... Simple leaf elements like `Button` and `Badge` do not need it. Composition lives only in `ui/`; feature components above it are single props-driven components. |
 | **Radix UI** | Import from the unified package: `import { Popover as PopoverPrimitive } from "radix-ui"`. Prefer Radix for focus traps, ARIA and portals. |
 | **`cn` usage** | Always call `cn(variantResult, className)` in that order. |
-| **One component per file** | One component per file; sub-components get their own file; a feature with sub-components lives in a folder named after it. No barrel/index files; import with full `@/` paths. |
+| **One component per file** | One component per file; sub-components get their own file. Only core primitives live in a subfolder (`ui/`); every other component sits flat in `src/components/`, never in a feature folder. Name files for what the component is (`file-info.tsx`, `wordmark.tsx`), never prefixed with the parent component's name (no `header-file-info.tsx`). No barrel/index files; import with full `@/` paths. |
 | **Icons** | `lucide-react` only. Size icons from the component via `[&_svg]:size-*`. |
 | **Sizes** | Tailwind scale values only. No arbitrary values like `text-[11px]`. 10px is `text-xxs`. |
 
@@ -162,7 +162,7 @@ Tokens live in `src/index.css` and have light and dark values.
 
 ```
 src/components/
-├── ui/                      primitives (flat, one file each)
+├── ui/                      core primitives (the only subfolder)
 │   ├── badge.tsx
 │   ├── button.tsx
 │   ├── popover.tsx
@@ -172,24 +172,34 @@ src/components/
 │   ├── separator.tsx
 │   ├── slider.tsx
 │   └── tooltip.tsx
-├── header/                  feature with sub-components: folder named after it
-│   ├── header.tsx           the feature component (Header)
-│   ├── header-actions.tsx
-│   ├── header-brand.tsx
-│   ├── header-file-info.tsx
-│   ├── reading-progress-bar.tsx
-│   ├── settings-popover.tsx
-│   └── theme-toggle-button.tsx
-├── settings-panel/
-├── toc-rail/
-├── theme-picker/
-├── font-size-stepper/
-├── drag-overlay.tsx         feature without sub-components stays flat
+├── header.tsx               feature components, all flat
+├── wordmark.tsx
+├── file-info.tsx
+├── toolbar.tsx
+├── font-size-stepper.tsx
+├── step-button.tsx
+├── theme-toggle-button.tsx
+├── settings-popover.tsx
+├── settings-panel.tsx
+├── section-label.tsx
+├── document-section.tsx
+├── typography-section.tsx
+├── font-select.tsx
+├── slider-row.tsx
+├── theme-section.tsx
+├── theme-picker.tsx
+├── swatch-card.tsx
+├── reading-progress-bar.tsx
+├── toc-rail.tsx
+├── heading-item.tsx
+├── tick.tsx
+├── markdown-prose.tsx
 ├── empty-state.tsx
+├── drag-overlay.tsx
 └── AGENTS.md  (this guide)
 ```
 
-Import with full paths: `import { Header } from "@/components/header/header";`.
+Import with full paths: `import { Header } from "@/components/header";`.
 
 ---
 

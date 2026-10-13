@@ -1,8 +1,8 @@
 import { DragOverlay } from "@/components/drag-overlay";
 import { EmptyState } from "@/components/empty-state";
-import { Header } from "@/components/header/header";
+import { Header } from "@/components/header";
 import { MarkdownProse } from "@/components/markdown-prose";
-import { TocRail } from "@/components/toc-rail/toc-rail";
+import { TocRail } from "@/components/toc-rail";
 import { SAMPLE_MARKDOWN } from "@/constants/sample";
 import { useFileOpen } from "@/hooks/use-file-open";
 import { useReadingProgress } from "@/hooks/use-reading-progress";
