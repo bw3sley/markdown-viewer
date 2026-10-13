@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["src/**", "*.ts", "*.json", "!src-tauri"]
+    "includes": ["src/**", "*.ts", "*.json", "!src-tauri", "!src/components/ui"]
   },
   "formatter": {
     "indentStyle": "space",
