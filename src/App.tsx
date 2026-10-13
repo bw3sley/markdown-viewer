@@ -1,3 +1,57 @@
+import { useMemo } from "react";
+import { DragOverlay } from "@/components/drag-overlay";
+import { EmptyState } from "@/components/empty-state";
+import { MarkdownProse } from "@/components/markdown-prose";
+import { TocRail } from "@/components/toc-rail";
+import { TopBar } from "@/components/top-bar";
+import { SAMPLE_MARKDOWN } from "@/constants/sample";
+import { useFileOpen } from "@/hooks/use-file-open";
+import { useReadingProgress } from "@/hooks/use-reading-progress";
+import { useSettings } from "@/hooks/use-settings";
+import { countWords, renderMarkdown } from "@/lib/markdown";
+import { printDocument } from "@/lib/print";
+
 export function App() {
-  return <main className="min-h-screen" />;
+  const { settings, update } = useSettings();
+  const { file, dragOver, openFile, loadSample } = useFileOpen();
+
+  const rendered = useMemo(
+    () => (file ? renderMarkdown(file.content) : null),
+    [file],
+  );
+  const headings = rendered?.headings ?? [];
+  const { progress, activeId } = useReadingProgress(
+    headings.map((heading) => heading.id),
+    file !== null,
+  );
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <TopBar
+        fileName={file?.name ?? null}
+        wordCount={file ? countWords(file.content) : 0}
+        progress={progress}
+        settings={settings}
+        onSettingsChange={update}
+        onOpenFile={openFile}
+        onPrint={printDocument}
+      />
+      <main className="relative flex flex-1">
+        {rendered ? (
+          <MarkdownProse
+            html={rendered.html}
+            fontSize={settings.fontSize}
+            measure={settings.measure}
+          />
+        ) : (
+          <EmptyState
+            onOpenFile={openFile}
+            onLoadSample={() => loadSample(SAMPLE_MARKDOWN)}
+          />
+        )}
+        <TocRail headings={headings} activeId={activeId} />
+      </main>
+      <DragOverlay visible={dragOver} />
+    </div>
+  );
 }

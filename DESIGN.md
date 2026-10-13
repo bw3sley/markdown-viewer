@@ -64,7 +64,7 @@ Follow Tailwind's spacing scale. Snap prototype values to the closest utility.
 
 - Top bar: `h-13`, sticky, `px-5`, frosted (`bg-surface/80 backdrop-blur`), bottom border.
 - Settings panel: `w-76`, `p-3.5`, `rounded-2xl`, opens under the top bar, right aligned.
-- Drop zone: `w-100`, dashed border, `rounded-2xl`.
+- Drop zone: `w-116`, dashed border, `rounded-2xl`.
 - Prose column: centered, width set by the user (600 to 1000px, step 20), `px-7 pt-16 pb-36`.
 - TOC rail: fixed to the right edge, vertically centered, expands on hover.
 
