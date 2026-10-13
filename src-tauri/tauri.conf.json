@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "markdown-viewer-tauri",
+  "productName": "Markdown Viewer",
   "version": "0.1.0",
   "identifier": "com.w3sleyy.markdown-viewer-tauri",
   "build": {
@@ -12,9 +12,12 @@
   "app": {
     "windows": [
       {
-        "title": "markdown-viewer-tauri",
-        "width": 800,
-        "height": 600
+        "title": "Markdown Viewer",
+        "width": 1100,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 480,
+        "center": true
       }
     ],
     "security": {
