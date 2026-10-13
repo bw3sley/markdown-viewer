@@ -14,7 +14,7 @@ export interface MarkdownProseProps {
 }
 
 const proseClasses = cn(
-  "prose mx-auto w-full animate-rise px-7 pt-16 pb-36 font-body text-(length:--prose-size) text-pretty print:max-w-full! print:p-0",
+  "prose mx-auto w-full animate-rise px-7 pt-16 pb-36 font-body text-(length:--prose-size) text-pretty print:max-w-full! print:box-decoration-clone print:p-10",
   // headings
   "prose-headings:scroll-mt-22 prose-headings:font-heading prose-headings:font-semibold prose-headings:leading-tight prose-headings:tracking-tight",
   "prose-h1:mb-4.5 prose-h1:text-prose-h1",

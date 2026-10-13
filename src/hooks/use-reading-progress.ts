@@ -9,9 +9,11 @@ function findActiveId(headingIds: string[], scrollY: number) {
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);
   let active = elements[0]?.id ?? null;
+
   if (scrollY < TOP_THRESHOLD) {
     return active;
   }
+  
   for (const el of elements) {
     if (el.getBoundingClientRect().top <= ACTIVE_OFFSET) {
       active = el.id;
