@@ -13,7 +13,7 @@ function findActiveId(headingIds: string[], scrollY: number) {
   if (scrollY < TOP_THRESHOLD) {
     return active;
   }
-  
+
   for (const el of elements) {
     if (el.getBoundingClientRect().top <= ACTIVE_OFFSET) {
       active = el.id;
