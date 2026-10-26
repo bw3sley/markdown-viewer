@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: "Geist";
+        font-weight: 100 900;
+        src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        font-weight: 100 900;
+        src: url("../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+      }
+      :root {
+        --background: oklch(98.6% 0.002 95);
+        --surface: oklch(100% 0 0);
+        --raised: oklch(96.5% 0.003 95);
+        --border: oklch(91.5% 0.004 95);
+        --foreground: oklch(31% 0.008 265);
+        --muted: oklch(52% 0.008 265);
+        --faint: oklch(70% 0.006 265);
+        --heading: oklch(19% 0.01 265);
+        --accent: oklch(52% 0.15 250);
+        --code: oklch(97% 0.003 95);
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: "Geist", system-ui, sans-serif;
+      }
+      .left {
+        position: absolute;
+        left: 72px; top: 64px; bottom: 64px; width: 460px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: var(--heading); }
+      .brand svg { width: 44px; height: 44px; }
+      h1 { font-size: 60px; line-height: 1.05; font-weight: 600; letter-spacing: -0.04em; color: var(--heading); }
+      .sub { margin-top: 22px; font-size: 21px; line-height: 1.4; color: var(--muted); }
+      .url { font-family: "Geist Mono", monospace; font-size: 20px; color: var(--faint); }
+
+      .window {
+        position: absolute;
+        left: 556px; top: 72px; width: 572px; height: 640px;
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 30px 70px oklch(19% 0.01 265 / 0.14);
+        overflow: hidden;
+      }
+      .window::after {
+        content: ""; position: absolute; inset: auto 0 0 0; height: 170px;
+        background: linear-gradient(to bottom, transparent, var(--background));
+      }
+      .header {
+        height: 52px; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+      .header .l, .header .r { display: flex; align-items: center; gap: 12px; }
+      .header svg { width: 17px; height: 17px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .file { font-family: "Geist Mono", monospace; color: var(--heading); }
+      .chip { background: var(--raised); color: var(--faint); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+      .open { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+      .progress { position: absolute; top: 52px; left: 0; width: 22%; height: 2px; background: var(--accent); }
+      .toc { position: absolute; right: 18px; top: 190px; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+      .toc i { display: block; height: 2px; width: 12px; background: var(--border); border-radius: 1px; }
+      .toc i:first-child { width: 18px; background: var(--accent); }
+      .prose { width: 400px; margin: 0 auto; padding-top: 54px; }
+      .prose h2.t { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--heading); }
+      .prose p { margin-top: 14px; font-size: 17px; line-height: 1.7; }
+      .prose hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+      .prose h3 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: var(--heading); }
+      .code { margin-top: 16px; background: var(--code); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-family: "Geist Mono", monospace; font-size: 15px; color: oklch(30% 0.02 20); }
+      ul { margin-top: 14px; padding-left: 22px; font-size: 17px; line-height: 1.75; }
+    </style>
+  </head>
+  <body>
+    <div class="left">
+      <div class="brand">
+        <svg viewBox="0 0 1024 1024">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f83dc" /><stop offset="1" stop-color="#2d56ad" /></linearGradient></defs>
+          <rect width="1024" height="1024" rx="224" fill="url(#g)" />
+          <path d="M272 668V324L512 580L752 324V668" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M368 804H656" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="44" stroke-linecap="round" />
+        </svg>
+        Markdown Viewer
+      </div>
+      <div>
+        <h1>A better place to read your Markdown.</h1>
+        <p class="sub">Open locally. Read comfortably. Save as PDF.</p>
+      </div>
+      <div class="url">viewer.bw3sley.dev</div>
+    </div>
+
+    <div class="window">
+      <div class="header">
+        <div class="l">
+          <svg viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>
+          <span class="file">sample.md</span>
+          <span class="chip">111 words · 1 min</span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Open</span>
+        </div>
+        <div class="r">
+          <svg viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg>
+        </div>
+      </div>
+      <div class="progress"></div>
+      <div class="toc"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="prose">
+        <h2 class="t">Getting Started</h2>
+        <p>A quick guide to installing and using the CLI in under five minutes.</p>
+        <hr />
+        <h3>Installation</h3>
+        <p>Install the package globally via npm:</p>
+        <div class="code">npm install -g acme-cli</div>
+        <hr />
+        <h3>Usage</h3>
+        <ul>
+          <li>Creates a config file in the current directory</li>
+          <li>Installs default templates</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

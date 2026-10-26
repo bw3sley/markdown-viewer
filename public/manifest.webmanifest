@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Markdown Viewer",
+  "short_name": "Markdown Viewer",
+  "description": "Read Markdown files from your device with adjustable typography, then print or save as PDF. Files stay in your browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf9f7",
+  "theme_color": "#faf9f7",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
