@@ -6,11 +6,12 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["src/**", "*.ts", "*.json", "!src-tauri", "!src/components/ui"]
+    "includes": ["src/**", "*.ts", "*.json", "!src/components/ui"]
   },
   "formatter": {
     "indentStyle": "space",
-    "indentWidth": 2
+    "indentWidth": 2,
+    "lineEnding": "auto"
   },
   "css": {
     "parser": {
