@@ -2,7 +2,7 @@
 
 ## Overview
 
-Markdown Viewer is a quiet desktop reader for markdown files. You open or drop a `.md` file, read it in a comfortable column with adjustable typography, jump around with a table of contents, and print or save it as PDF. It is not an editor.
+Markdown Viewer is a quiet browser reader for markdown files. You open or drop a `.md` file, read it in a comfortable column with adjustable typography, jump around with a table of contents, and print or save it as PDF. It is not an editor.
 
 **Core user flow:**
 1. Open a file with the Open button, the drop zone, or by dragging it onto the window (or load the sample document).
