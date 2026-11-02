@@ -16,6 +16,7 @@ npm run preview       # preview the production build locally
 npm run lint          # lint + format check via Biome
 npm run format        # format via Biome
 npm run lint:fix      # apply Biome fixes
+npm run og            # regenerate public/og-image.png from scripts/og/template.html (needs Edge or Chrome)
 ```
 
 ## Stack notes
