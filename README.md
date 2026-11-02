@@ -1,4 +1,4 @@
-# markdown-viewer-app
+# markdown-viewer
 
 <a href="./LICENSE.md">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"/>
@@ -19,9 +19,9 @@ And you can use this project as you wish!
 ## :octocat: Cloning repo
 
 ```bash
-$ git clone https://github.com/bw3sley/markdown-viewer-app.git
+$ git clone https://github.com/bw3sley/markdown-viewer.git
 
-$ cd markdown-viewer-app
+$ cd markdown-viewer
 
 $ npm install
 
